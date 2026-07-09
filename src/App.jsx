@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import WeatherCard from './components/WeatherCard';
-import SignUp from './components/SignUp';
+import SignUp from './components/SportsEnrollment';
 import { FiSearch } from 'react-icons/fi';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';

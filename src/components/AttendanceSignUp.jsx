@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 
-const SignUp = () => {
+const AttendanceSignUp = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    password: "",
+    status: "",
   });
 
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [submittedBy, setSubmittedBy] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -19,99 +18,77 @@ const SignUp = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
-    setLoading(true);
-    setMessage("");
+    setSubmittedBy(formData.name);
 
-    try {
-      const response = await fetch("YOUR_API_URL", {
-        method: "POST",
+    alert(`Attendance submitted successfully by ${formData.name}`);
 
-        headers: {
-          "Content-Type": "application/json",
-        },
-
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Signup failed");
-      }
-
-      console.log("Response:", data);
-
-      setMessage("Signup successful");
-
-      setFormData({
-        name: "",
-        email: "",
-        password: "",
-      });
-    } catch (error) {
-      console.log(error);
-
-      setMessage(error.message);
-    } finally {
-      setLoading(false);
-    }
+    setFormData({
+      name: "",
+      email: "",
+      status: "",
+    });
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <form
         onSubmit={handleSubmit}
-        className="w-80 bg-white p-6 rounded shadow"
+        className="w-96 bg-white p-8 rounded-lg shadow-lg"
       >
-        <h2 className="text-2xl font-bold mb-5">Attendance</h2>
+        <h2 className="text-2xl font-bold text-center mb-6">
+          Attendance Form
+        </h2>
 
         <input
           type="text"
           name="name"
-          placeholder="Name"
+          placeholder="Enter your name"
           value={formData.name}
           onChange={handleChange}
-          className="w-full border p-2 mb-3 rounded"
+          className="w-full border p-3 mb-3 rounded"
           required
         />
 
         <input
           type="email"
           name="email"
-          placeholder="Email"
+          placeholder="Enter your email"
           value={formData.email}
           onChange={handleChange}
-          className="w-full border p-2 mb-3 rounded"
+          className="w-full border p-3 mb-3 rounded"
           required
         />
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
+        <select
+          name="status"
+          value={formData.status}
           onChange={handleChange}
-          className="w-full border p-2 mb-4 rounded"
+          className="w-full border p-3 mb-4 rounded"
           required
-        />
+        >
+          <option value="">Select Attendance</option>
+          <option value="Present">Present</option>
+          <option value="Absent">Absent</option>
+        </select>
 
         <button
           type="submit"
-          disabled={loading}
-          className="w-full bg-blue-500 text-white p-2 rounded"
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white p-3 rounded"
         >
-          {loading ? "Signing Up..." : "Sign Up"}
+          Submit Attendance
         </button>
 
-        {message && (
-          <p className="text-center mt-3">{message}</p>
+        {submittedBy && (
+          <div className="mt-5 p-3 bg-green-100 text-green-700 rounded text-center">
+            Attendance submitted by: <strong>{submittedBy}</strong>
+          </div>
         )}
       </form>
     </div>
   );
 };
 
-export default SignUp;
+export default AttendanceSignUp;
